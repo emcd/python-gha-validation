@@ -1,0 +1,36 @@
+# Changes here will be overwritten by Copier
+_commit: v1.66.0
+_src_path: gh:emcd/python-project-common
+author_email: emcd@users.noreply.github.com
+author_name: Eric McDonald
+cpu_architectures:
+- x86_64
+- arm64
+description: Scratch consumer for custom-gate live verification.
+development_status: 3 - Alpha
+distribution_name: python-gha-validation
+enable_custom_ci: true
+enable_property_tests: false
+enable_publication: true
+enable_rust_extension: false
+gh_owner: emcd
+include_data_resources: false
+inject_foundations: false
+mascot_glyph: ''
+operating_systems:
+- linux
+- macos
+- windows
+package_name: python_gha_validation
+platform_exclusions:
+- linux:arm64
+- macos:x86_64
+- windows:arm64
+project_name: python-gha-validation
+python_version_min: '3.12'
+python_versions:
+- '3.12'
+- '3.13'
+- '3.14'
+- '3.15'
+year_of_origin: 2026

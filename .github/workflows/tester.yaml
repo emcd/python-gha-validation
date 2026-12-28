@@ -1,0 +1,61 @@
+name: qa
+
+on:
+  pull_request:
+    branches: ['*']
+  push:
+    branches: ['master', 'release-*']
+  workflow_dispatch: {}
+
+jobs:
+
+  initialize:
+    uses: ./.github/workflows/core--initializer.yaml
+
+  test:
+    needs: [initialize]
+    uses: emcd/python-project-common/.github/workflows/xrepo--tester.yaml@gha-1
+    with:
+      matrix-exclusions: '${{ needs.initialize.outputs.matrix-exclusions }}'
+      platforms: '${{ needs.initialize.outputs.platforms }}'
+      python-descriptors: '${{ needs.initialize.outputs.python-descriptors }}'
+      python-versions: '${{ needs.initialize.outputs.python-versions }}'
+
+  report:
+    needs: [initialize, test]
+    uses: emcd/python-project-common/.github/workflows/xrepo--reporter.yaml@gha-1
+    with:
+      python-version: '${{ fromJSON(needs.initialize.outputs.python-versions)[0] }}'
+
+  # Consumer-owned gates live in ./.github/workflows/local--tester.yaml
+  # (authored by the consumer, never rendered by the template). This job
+  # calls it as an independent gate alongside the template gates. Job-level
+  # uses: reusable workflows cannot be invoked from a step.
+  custom:
+    needs: [initialize]
+    permissions:
+      contents: read
+    uses: ./.github/workflows/local--tester.yaml
+    with:
+      matrix-exclusions: '${{ needs.initialize.outputs.matrix-exclusions }}'
+      platforms: '${{ needs.initialize.outputs.platforms }}'
+      python-versions: '${{ needs.initialize.outputs.python-versions }}'
+
+  # Stably-named final check for branch protection rules. Reports failure
+  # whenever any required template or custom prerequisite fails, is
+  # cancelled, or skips unexpectedly — including needs-driven aggregate
+  # skips, which always() would otherwise mask as success. Rendered
+  # regardless of the custom-CI flag; only the needs list varies.
+  final-gate:
+    needs: [test, report, custom]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+
+      - name: Evaluate Gate Results
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: |
+          python3 -c 'import json, os, sys; needs = json.loads(os.environ["NEEDS_JSON"]); bad = {k: v.get("result") for k, v in needs.items() if v.get("result") != "success"}; sys.exit("failing gates: %s" % bad if bad else print("all gate jobs succeeded"))'
+        shell: bash
