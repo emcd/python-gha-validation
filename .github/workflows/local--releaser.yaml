@@ -26,5 +26,5 @@ jobs:
 
       - name: Working Gate
         run: |
-          echo "custom gate passed for target ${{ inputs.target }}"
-          exit 0
+          echo "pristine failing stub for single-cause withholding evidence" >&2
+          exit 1
