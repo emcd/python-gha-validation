@@ -26,9 +26,6 @@ classifiers = [ # https://pypi.org/classifiers
   'Programming Language :: Python :: 3 :: Only',
   # --- BEGIN: Injected by Copier ---
   'Programming Language :: Python :: 3.12',
-  'Programming Language :: Python :: 3.13',
-  'Programming Language :: Python :: 3.14',
-  'Programming Language :: Python :: 3.15',
   'Programming Language :: Python :: Implementation :: CPython',
   # --- END: Injected by Copier ---
   #'Topic :: Software Development',
@@ -182,9 +179,6 @@ template = 'develop'
 [[tool.hatch.envs.qa.matrix]]
 python = [
     '3.12',
-    '3.13',
-    '3.14',
-    '3.15',
 ]
 [tool.hatch.version]
 path = 'sources/python_gha_validation/__init__.py'

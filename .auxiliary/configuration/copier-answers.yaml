@@ -30,7 +30,4 @@ project_name: python-gha-validation
 python_version_min: '3.12'
 python_versions:
 - '3.12'
-- '3.13'
-- '3.14'
-- '3.15'
 year_of_origin: 2026
