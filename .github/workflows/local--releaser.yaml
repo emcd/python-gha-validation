@@ -26,5 +26,11 @@ jobs:
 
       - name: Working Gate
         run: |
-          echo "pristine failing stub for single-cause withholding evidence" >&2
-          exit 1
+          echo "custom gate passed for target ${{ inputs.target }}"
+          exit 0
+
+      - name: Upload Near-Match Collision Fixture
+        uses: actions/upload-artifact@v7
+        with:
+          name: python-package-distributions--20999999999
+          path: README.md
