@@ -11,7 +11,7 @@ development_status: 3 - Alpha
 distribution_name: python-gha-validation
 enable_custom_ci: true
 enable_property_tests: false
-enable_publication: true
+enable_publication: false
 enable_rust_extension: false
 gh_owner: emcd
 include_data_resources: false

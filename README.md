@@ -1,11 +1,8 @@
 # python-gha-validation
 
-[![Package Version](https://img.shields.io/pypi/v/python-gha-validation)](https://pypi.org/project/python-gha-validation/)
-[![PyPI - Status](https://img.shields.io/pypi/status/python-gha-validation)](https://pypi.org/project/python-gha-validation/)
 [![Tests Status](https://github.com/emcd/python-gha-validation/actions/workflows/tester.yaml/badge.svg?branch=master&event=push)](https://github.com/emcd/python-gha-validation/actions/workflows/tester.yaml)
 [![Code Coverage Percentage](https://emcd.github.io/python-gha-validation/coverage.svg)](https://github.com/emcd/python-gha-validation/actions/workflows/tester.yaml)
 [![Project License](https://img.shields.io/github/license/emcd/python-gha-validation)](https://github.com/emcd/python-gha-validation/blob/master/LICENSE.txt)
-[![Python Versions](https://img.shields.io/pypi/pyversions/python-gha-validation)](https://pypi.org/project/python-gha-validation/)
 
 **Scratch consumer for custom-gate live verification.**
 
@@ -52,8 +49,6 @@ For development guidance and standards, please see the [development guide](https
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://github.com/pre-commit/pre-commit)
 [![Pyright](https://microsoft.github.io/pyright/img/pyright_badge.svg)](https://microsoft.github.io/pyright)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
-[![PyPI - Implementation](https://img.shields.io/pypi/implementation/python-gha-validation)](https://pypi.org/project/python-gha-validation/)
-[![PyPI - Wheel](https://img.shields.io/pypi/wheel/python-gha-validation)](https://pypi.org/project/python-gha-validation/)
 
 ## Other Projects by This Author 🌟
 

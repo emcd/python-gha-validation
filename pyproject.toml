@@ -37,8 +37,6 @@ name = 'Eric McDonald'
 email = 'emcd@users.noreply.github.com'
 [project.urls]
 'Homepage' = 'https://github.com/emcd/python-gha-validation'
-'Documentation' = 'https://emcd.github.io/python-gha-validation'
-'Download' = 'https://pypi.org/project/python-gha-validation/#files'
 'Source Code' = 'https://github.com/emcd/python-gha-validation'
 'Issue Tracker' = 'https://github.com/emcd/python-gha-validation/issues'
 
